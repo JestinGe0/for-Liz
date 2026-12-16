@@ -42,7 +42,7 @@ body{-webkit-tap-highlight-color:transparent}
 </style>
 <div id="gate">
   <div>
-    <div class="gate-t">For my Lizakutty</div>
+    <div class="gate-t">For my Lizutty</div>
     <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
       <div class="flap"></div><div class="seal">♥</div>
     </div>
@@ -298,7 +298,9 @@ const icons=[
 ];
 const grid=$('grid');
 grid.innerHTML=reasons.map((r,i)=>`<button class="card" aria-label="${r[0]}"><div class="in"><div class="fr"><span class="num">${i+1}</span><span class="ic"><svg viewBox="0 0 24 24">${icons[i]}</svg></span><span class="t">${r[0]}</span><span class="tap">tap to open ♥</span></div><div class="bk"><p>${r[1]}</p><small>— Jestin</small></div></div></button>`).join('');
-grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('flip')});
+const seen=new Set();let cardsDone=false;
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;c.classList.toggle('flip');seen.add(c);
+ if(!cardsDone&&seen.size===reasons.length){cardsDone=true;setTimeout(()=>$('count').scrollIntoView({behavior:'smooth'}),2000)}});
 
 const day=new Date(Date.UTC(2027,0,4,4,30,0)); // 4 Jan 2027, 10:00 India time
 $('cstars').innerHTML=Array.from({length:40},()=>`<i class="cstar" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s;opacity:${.3+Math.random()*.6}"></i>`).join('');
