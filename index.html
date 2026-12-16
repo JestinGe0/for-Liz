@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Liz</title>
-<meta name="claude:search" content="A romantic interactive love letter web page for Liz. The visitor opens an envelope, lights lanterns to reveal heartfelt messages, taps cards with reasons she is loved, watches a countdown to the wedding day and answers a playful question. Soft blue night sky over calm water with mint-green glows, stars and floating lanterns.">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A romantic interactive love letter web page for Liz. The visitor opens an envelope, taps a glass jar to pull out love notes, taps cards with reasons she is loved, watches a beating-heart countdown with ring timers to the wedding day and answers a playful question. Soft blue night sky over calm water with mint-green and red glows, floating red hearts, stars and floating lanterns.">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#081a3a;--blue:#0f3b7a;--sky:#3f8fe0;--ice:#d8ecff;--mint:#a8f0c6;--mint2:#6fdca0;--ink:#f2f8ff}
+:root{color-scheme:dark;--night:#081a3a;--blue:#0f3b7a;--sky:#3f8fe0;--ice:#d8ecff;--mint:#a8f0c6;--mint2:#6fdca0;--red:#e8304f;--rose:#ff6b81;--ink:#f2f8ff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.65 Quicksand,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin:0 0 .35em}
-h2{font-size:clamp(42px,7vw,62px);color:var(--mint)}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.75 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Sacramento",cursive;font-weight:400;line-height:1.1;margin:0 0 .35em}
+h2{font-family:"Sacramento",cursive;font-weight:400;line-height:1.1;margin:0 0 .3em;text-shadow:0 0 24px #ff6b8155}
+h2{font-size:clamp(54px,11vw,80px);color:var(--mint)}
 section{padding:80px 16px;text-align:center;position:relative}
 .wrap{max-width:920px;margin:0 auto;position:relative;z-index:1}
 .sub{color:var(--ice);opacity:.85;max-width:560px;margin:0 auto}
@@ -19,6 +20,9 @@ button{font:inherit;cursor:pointer;border:0;min-height:44px}
 button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .btn{background:linear-gradient(135deg,var(--mint),var(--mint2));color:#06305a;font-weight:700;padding:12px 30px;border-radius:40px;box-shadow:0 8px 30px #6fdca055;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px #6fdca088}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+@media (max-width:480px){section{padding:56px 16px}.sub{font-size:16px}.btn{padding:12px 26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -27,18 +31,18 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 <style>
 #gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#1d5aa8,var(--night) 75%);display:grid;place-items:center;transition:opacity 1.1s,visibility 1.1s}
 #gate.gone{opacity:0;visibility:hidden}
-.gate-t{font-family:"Great Vibes";font-size:clamp(40px,8vw,60px);color:var(--mint);margin-bottom:26px;text-align:center;text-shadow:0 0 24px #a8f0c666}
+.gate-t{font-family:"Sacramento",cursive;font-size:clamp(40px,8vw,60px);color:var(--mint);margin-bottom:26px;text-align:center;text-shadow:0 0 24px #a8f0c666}
 .env{width:min(320px,80vw);aspect-ratio:3/2;position:relative;background:#e9f4ff;border-radius:10px;box-shadow:0 24px 70px #000c,0 0 60px #3f8fe055;cursor:pointer;perspective:800px;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,#cfe4fb 50%,transparent 50.5%) left/50% 100% no-repeat,linear-gradient(to top left,#cfe4fb 50%,transparent 50.5%) right/50% 100% no-repeat}
 .flap{position:absolute;inset:0 0 auto;height:58%;background:#bcd9f7;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:2}
 .env.open .flap{transform:rotateX(180deg)}
-.seal{position:absolute;left:50%;top:54%;translate:-50% -50%;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--mint),var(--mint2));display:grid;place-items:center;color:#0b3b6b;font-size:28px;box-shadow:0 4px 14px #0005;z-index:3}
+.seal{position:absolute;left:50%;top:54%;translate:-50% -50%;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8c,var(--red) 70%,#a3122e);display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:0 4px 14px #0005;z-index:3}
 .gate-s{margin-top:24px;color:var(--ice);font-size:15px;text-align:center;opacity:.8}
 </style>
 <div id="gate">
   <div>
-    <div class="gate-t">For my Lizutty</div>
+    <div class="gate-t">For my Lizakutty</div>
     <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
       <div class="flap"></div><div class="seal">♥</div>
     </div>
@@ -52,7 +56,8 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.2}}
 .moon{width:min(150px,32vw);aspect-ratio:1;border-radius:50%;margin:0 auto 20px;background:radial-gradient(circle at 40% 35%,#ffffff,#d8ecff 55%,#a8d4ff);box-shadow:0 0 60px #d8ecffaa,0 0 140px #a8f0c655}
-#hero h1{font-size:clamp(56px,12vw,104px);color:#fff;text-shadow:0 0 30px #a8f0c688}
+#hero h1{font-size:clamp(60px,13vw,112px);color:#fff;text-shadow:0 0 30px #ff6b8199,0 0 60px #e8304f55}
+.fh{position:absolute;bottom:-40px;color:var(--rose);animation:rise linear infinite;pointer-events:none;text-shadow:0 0 14px #e8304f}
 #hero .sub{font-size:clamp(17px,2.4vw,21px);margin-bottom:28px}
 .water{position:absolute;left:0;right:0;bottom:0;width:100%;height:24vh;pointer-events:none}
 .lantern{position:absolute;bottom:-60px;width:26px;height:34px;border-radius:8px 8px 12px 12px;background:radial-gradient(circle at 50% 40%,#e9fff3,var(--mint) 60%,var(--mint2));box-shadow:0 0 22px #a8f0c6cc;animation:rise linear infinite;pointer-events:none;opacity:.9}
@@ -75,68 +80,145 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 
 <style>
 #lamps{background:linear-gradient(#0f3b7a,#0a2754)}
-.row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:36px 0 26px}
-.lamp{background:none;width:76px;padding:0;color:var(--ice)}
-.lamp .bulb{width:52px;height:66px;margin:0 auto 6px;border-radius:14px 14px 20px 20px;background:#ffffff14;border:2px solid #a8f0c655;transition:background .5s,box-shadow .5s,transform .3s;position:relative}
-.lamp .bulb::before{content:"";position:absolute;left:50%;top:-10px;width:2px;height:10px;background:#a8f0c688}
-.lamp:hover .bulb{transform:translateY(-4px)}
-.lamp.on .bulb{background:radial-gradient(circle at 50% 40%,#f2fff8,var(--mint) 55%,var(--mint2));box-shadow:0 0 30px #a8f0c6,0 0 70px #6fdca066;border-color:transparent}
-.lamp span{font-size:13px;opacity:.75}
-#msg{min-height:120px;font-size:clamp(20px,2.8vw,26px);max-width:660px;margin:0 auto;transition:opacity .4s;color:#fff;background:#ffffff0d;border:1px solid #a8f0c633;border-radius:20px;padding:22px;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.jarbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center;margin-top:30px}
+#jar{background:none;padding:0;width:min(240px,62vw);margin:0 auto;display:block;position:relative}
+#jar svg{width:100%;display:block;filter:drop-shadow(0 0 30px #a8f0c633)}
+#jar.shake{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.jh{transition:opacity .4s,transform .4s;transform-box:fill-box;transform-origin:center}
+.jh.gone{opacity:0;transform:translateY(-40px) scale(.3)}
+.fly{position:absolute;left:50%;top:20%;font-size:34px;color:var(--red);pointer-events:none;animation:flyup .9s ease-out forwards}
+@keyframes flyup{to{transform:translate(-50%,-120px) rotate(20deg) scale(1.6);opacity:0}}
+#note{position:relative;max-width:380px;width:100%;margin:0 auto;background:#fffaf2 repeating-linear-gradient(transparent 0 33px,#3f8fe022 33px 34px);background-position:0 54px;color:#1a2f5a;border-radius:4px 4px 10px 10px;padding:38px 26px 22px;min-height:230px;display:flex;flex-direction:column;text-align:left;box-shadow:0 1px 0 #e9dccb,0 2px 0 #fffaf2,0 3px 0 #e9dccb,0 22px 50px #0008;transform:rotate(var(--rot,-1.5deg));transform-origin:top center}
+#note::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;translate:-50%;rotate:-3deg;background:#a8f0c6cc;background-image:repeating-linear-gradient(90deg,#ffffff55 0 6px,transparent 6px 12px);box-shadow:0 2px 4px #0002}
+#note::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,#efe2cf 50%,#0a275400 50%);border-radius:0 0 10px 0;box-shadow:-3px -3px 6px #0000000d}
+#note .to{font-family:"Sacramento",cursive;font-size:30px;color:var(--red);line-height:1;margin-bottom:6px}
+#note .msg{flex:1;font-family:"Dancing Script",cursive;font-weight:500;font-size:clamp(24px,3.4vw,29px);line-height:1.38;display:flex;align-items:center}
+#note .from{font-family:"Dancing Script",cursive;font-weight:600;font-size:22px;color:var(--red);text-align:right;margin-top:8px}
+#note .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+#note .dots i{width:8px;height:8px;border-radius:50%;background:#1a2f5a22;transition:background .3s,transform .3s}
+#note .dots i.on{background:var(--red)}
+#note .dots i.now{transform:scale(1.5)}
+#note.open{animation:notein .75s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes notein{0%{opacity:0;transform:translateY(-70px) scale(.5) rotate(12deg)}60%{opacity:1}100%{transform:rotate(var(--rot,-1.5deg))}}
+#note .stamp{position:absolute;top:12px;right:16px;color:var(--red);opacity:.85;font-size:22px;rotate:12deg}
+
+@keyframes unfold{from{transform:perspective(600px) rotateX(-90deg);opacity:0}}
+
+
+@media (max-width:480px){#jar{width:200px}#note{min-height:210px;padding:34px 20px 20px}.jarbox{gap:22px;margin-top:20px}}
+.hint{margin-top:12px;color:var(--ice);opacity:.8;font-size:15px}
 </style>
 <section id="lamps">
   <div class="wrap">
-    <h2>Light the lanterns</h2>
-    <p class="sub">Each lantern is holding something I want to tell you. Tap them one by one.</p>
-    <div class="row" id="lampRow"></div>
-    <p id="msg" aria-live="polite">✨ Tap a lantern ✨</p>
+    <h2>A jar full of my love</h2>
+    <p class="sub">I filled this jar with little notes for you. Tap the jar to pull one out.</p>
+    <div class="jarbox">
+      <div>
+        <button id="jar" aria-label="Take a note from the jar">
+          <svg viewBox="0 0 200 250" aria-hidden="true">
+            <rect x="62" y="8" width="76" height="22" rx="6" fill="#6fdca0"/>
+            <rect x="56" y="26" width="88" height="10" rx="4" fill="#a8f0c6"/>
+            <path d="M60 36 H140 Q140 52 158 64 Q176 78 176 110 V214 Q176 242 148 242 H52 Q24 242 24 214 V110 Q24 78 42 64 Q60 52 60 36Z" fill="#d8ecff22" stroke="#d8ecffaa" stroke-width="3"/>
+            <g id="jhearts"></g>
+            <path d="M44 96 Q36 140 40 200" stroke="#ffffff66" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="68" y="156" width="64" height="24" rx="3" fill="#fffdf8" opacity=".9"/>
+            <text x="100" y="173" text-anchor="middle" font-family="Sacramento,cursive" font-size="20" fill="#e8304f">for Liz</text>
+          </svg>
+        </button>
+        <p class="hint" id="count2"></p>
+      </div>
+      <div id="note" aria-live="polite"><span class="stamp">♥</span><div class="to">To my Liz,</div><div class="msg" id="nmsg">Tap the jar and pull out your first little note…</div><div class="from">— Jestin</div><div class="dots" id="ndots"></div></div>
+    </div>
   </div>
 </section>
 
 <style>
 #reasons{background:linear-gradient(#0a2754,#123f7d)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:34px}
-.card{background:linear-gradient(160deg,#ffffff18,#ffffff08);border:1px solid #a8f0c63d;border-radius:20px;padding:24px 18px;min-height:160px;color:var(--ink);display:grid;place-items:center;font-size:17px;transition:background .35s,transform .35s,box-shadow .35s;backdrop-filter:blur(6px)}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #0006}
-.card b{font-family:"Great Vibes";font-size:46px;font-weight:400;color:var(--mint);display:block;line-height:1}
-.card.flip{background:linear-gradient(150deg,var(--mint),#7fc8f0);color:#06305a;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px;margin-top:34px}
+.card{background:none;padding:0;height:210px;perspective:900px;color:var(--ink)}
+.card .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card:hover .in{translate:0 -4px}
+.fr,.bk{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fr{background:linear-gradient(160deg,#ffffff22,#ffffff08);border:1px solid #a8f0c655;box-shadow:inset 0 1px 0 #ffffff33,0 12px 30px #0005;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fr .ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff33,#ffffff0d);border:1px solid #ff6b8166;box-shadow:0 0 24px #ff6b8133}
+.fr .ic svg{width:30px;height:30px;stroke:var(--rose);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fr .num{position:absolute;top:10px;left:16px;font-family:"Sacramento",cursive;font-size:30px;color:var(--mint);opacity:.8}
+.fr .t{font-family:"Sacramento",cursive;font-size:34px;line-height:1;color:#fff}
+.fr .tap{font-size:12px;color:var(--mint);opacity:.75;display:flex;align-items:center;gap:5px}
+.bk{transform:rotateY(180deg);background:linear-gradient(150deg,#ff7a8c,var(--red) 55%,#b3173a);color:#fff;box-shadow:0 16px 40px #e8304f55;overflow:hidden}
+.bk::before{content:"♥";position:absolute;right:-14px;bottom:-34px;font-size:130px;color:#ffffff1c;line-height:1}
+.bk p{margin:0;font-family:"Dancing Script",cursive;font-size:clamp(21px,5.4vw,24px);line-height:1.3;position:relative}
+.bk small{font-family:"Sacramento",cursive;font-size:24px;opacity:.9;position:relative}
+@media (max-width:480px){.grid{gap:12px}.card{height:200px}.fr .t{font-size:30px}.bk{padding:16px 12px}}
 </style>
 <section id="reasons">
   <div class="wrap">
-    <h2>Why I love you</h2>
+    <h2>Why I love you <span style="color:var(--red)">♥</span></h2>
     <p class="sub">Only a few of the reasons. The full list would never end.</p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <style>
-#count{background:linear-gradient(#123f7d,#2a7fc9)}
-.clock{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:32px 0 10px}
-.clock div{background:#ffffff1c;border:1px solid #a8f0c655;border-radius:20px;padding:16px 10px;width:104px;backdrop-filter:blur(6px)}
-.clock b{display:block;font-size:clamp(34px,6vw,48px);color:#fff;line-height:1.1;font-weight:700}
-.clock span{font-size:14px;color:var(--mint)}
+#count{background:radial-gradient(ellipse at 50% 40%,#2a6fc0 0%,#123f7d 55%,#0c2f66 100%);overflow:hidden}
+#count .names{font-family:"Sacramento",cursive;font-size:clamp(34px,7vw,48px);color:var(--mint);margin:-6px 0 4px}
+.cstar{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+.bigheart{position:relative;width:min(280px,72vw);margin:22px auto 6px;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.06)}28%{transform:scale(1.02)}}
+.bigheart svg{width:100%;display:block;filter:drop-shadow(0 10px 40px #e8304f88)}
+.bigheart .in{position:absolute;inset:0 0 12%;display:grid;place-content:center;text-align:center;color:#fff}
+.bigheart b{font-family:"Playfair Display",serif;font-size:clamp(64px,17vw,96px);line-height:.9;font-weight:700}
+.bigheart span{font-size:15px;letter-spacing:.04em;opacity:.95}
+.rings{display:flex;justify-content:center;gap:clamp(12px,4vw,30px);margin:18px 0 8px}
+.ring{position:relative;width:clamp(86px,24vw,112px);aspect-ratio:1}
+.ring svg{width:100%;transform:rotate(-90deg)}
+.ring .tr{fill:none;stroke:#ffffff1f;stroke-width:6}
+.ring .pr{fill:none;stroke:url(#rg);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-family:"Playfair Display",serif;font-size:clamp(26px,7vw,34px);line-height:1;color:#fff;display:block}
+.ring b.pop{animation:pop2 .35s}
+@keyframes pop2{50%{transform:scale(1.18);color:var(--mint)}}
+.ring span{font-size:12px;color:var(--mint);margin-top:4px}
+.when{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 20px;border-radius:40px;background:#ffffff14;border:1px solid #ff6b8155;color:var(--ice);font-size:15px}
+.when i{color:var(--rose);font-style:normal}
 </style>
 <section id="count">
+  <div id="cstars"></div>
   <div class="wrap">
     <h2 style="color:#fff">Until I call you my wife</h2>
-    <p class="sub">Kottayam · January 2027</p>
-    <div class="clock" id="clock"></div>
+    <p class="names">Jestin &amp; Liz</p>
+    <div class="bigheart">
+      <svg viewBox="0 0 200 180" aria-hidden="true">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a8c"/><stop offset=".6" stop-color="#e8304f"/><stop offset="1" stop-color="#b3173a"/></linearGradient></defs>
+        <path d="M100 172 C40 128 6 96 6 56 C6 26 30 6 58 6 C78 6 92 18 100 32 C108 18 122 6 142 6 C170 6 194 26 194 56 C194 96 160 128 100 172Z" fill="url(#hg)"/>
+        <path d="M40 30 Q24 40 24 60" stroke="#ffffff66" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="in"><b id="cd">0</b><span>days to go</span></div>
+    </div>
+    <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f0c6"/><stop offset="1" stop-color="#ff6b81"/></linearGradient></defs></svg>
+    <div class="rings" id="rings"></div>
+    <div class="when"><i>♥</i> Kottayam · 4 January 2027 <i>♥</i></div>
   </div>
 </section>
 
 <style>
 #ask{background:linear-gradient(#2a7fc9,#bff3dc);min-height:85svh;display:grid;place-items:center;overflow:hidden;color:#06305a}
-#ask h2{color:#06305a;font-size:clamp(44px,8vw,68px)}
+#ask h2{color:#06305a;font-size:clamp(54px,11vw,84px);text-shadow:0 2px 20px #ffffff88}
 .btns{display:flex;gap:16px;justify-content:center;margin-top:26px;min-height:60px}
-#yes{background:#06305a;color:#fff;font-weight:700;padding:12px 36px;border-radius:40px;font-size:19px;transition:transform .2s;box-shadow:0 10px 30px #06305a55}
+#yes{background:var(--red);color:#fff;font-weight:700;padding:12px 36px;border-radius:40px;font-size:19px;transition:transform .2s;box-shadow:0 10px 30px #e8304f77}
 #no{background:#ffffffaa;color:#06305a;padding:12px 28px;border-radius:40px;transition:transform .25s}
-#letter{display:none;max-width:640px;margin:34px auto 0;background:#fff;color:#0b2a55;border-radius:22px;padding:32px 28px;text-align:left;font-size:17px;box-shadow:0 24px 60px #06305a44;border-top:6px solid var(--mint2)}
+#letter{display:none;max-width:640px;margin:34px auto 0;background:#fff;color:#0b2a55;border-radius:22px;padding:32px 28px;text-align:left;font-size:17px;box-shadow:0 24px 60px #06305a44;border-top:6px solid var(--red)}
+@media (max-width:480px){#letter{padding:26px 20px}.btns{gap:12px}}
 #letter.show{display:block;animation:pop .8s}
 @keyframes pop{from{opacity:0;transform:translateY(30px)}}
-#letter p{margin:0 0 1em}
-#letter .sig{font-family:"Great Vibes";font-size:40px;color:var(--sky);margin:0}
-.heart{position:absolute;bottom:-20px;animation:up 3.2s ease-out forwards;pointer-events:none}
-@keyframes up{to{transform:translateY(-90vh) scale(1.6);opacity:0}}
+#letter p{margin:0 0 .9em;font-family:"Dancing Script",cursive;font-weight:500;font-size:clamp(22px,3vw,26px);line-height:1.5;color:#1a2f5a}
+#letter p:first-child{font-size:clamp(28px,4vw,34px);font-weight:600;color:var(--red)}
+#letter{background:#fffdf8 repeating-linear-gradient(transparent 0 38px,#3f8fe01a 38px 39px)}
+#letter .sig{font-family:"Sacramento",cursive;font-size:42px;color:var(--red);margin:0}
+.heart{position:fixed;bottom:-50px;z-index:100;pointer-events:none;animation:up var(--t,4s) ease-out forwards;text-shadow:0 0 12px #e8304f88}
+@keyframes up{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx,0),-115vh) scale(1.5) rotate(var(--r,0deg));opacity:0}}
 </style>
 <section id="ask">
   <div class="wrap">
@@ -155,7 +237,7 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 <style>
 footer{background:#bff3dc;text-align:center;padding:26px 16px;color:#06305a;font-size:15px}
 </style>
-<footer>Made with love by Jestin, only for you ♥</footer>
+<footer>Made with love by Jestin, only for you <span style="color:var(--red)">♥</span></footer>
 
 <script>
 {
@@ -169,19 +251,34 @@ const stars=$('stars');
 stars.innerHTML=Array.from({length:70},()=>`<i class="st" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-delay:${-Math.random()*3}s;opacity:${.4+Math.random()*.6}"></i>`).join('');
 const hero=$('hero');
 for(let i=0;i<9;i++){const l=document.createElement('i');l.className='lantern';l.style.left=(5+Math.random()*90)+'%';l.style.setProperty('--dx',(Math.random()*80-40)+'px');l.style.animationDuration=(14+Math.random()*10)+'s';l.style.animationDelay=(-Math.random()*20)+'s';l.style.transform=`scale(${.6+Math.random()*.6})`;hero.appendChild(l)}
+for(let i=0;i<10;i++){const h=document.createElement('i');h.className='fh';h.textContent='♥';h.style.left=(3+Math.random()*94)+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.setProperty('--dx',(Math.random()*60-30)+'px');h.style.animationDuration=(12+Math.random()*10)+'s';h.style.animationDelay=(-Math.random()*20)+'s';hero.appendChild(h)}
 
 const lines=[
  'From the day I met you, my world became softer and brighter.',
  'When you smile, I forget every worry I had.',
  'You are my best friend, my peace, and my home.',
  'Every prayer I say has your name in it.',
- 'I don’t just love you — I choose you, today and every day. ♥'
+ 'I don’t just love you — I choose you, today and every day. ♥',
+ 'One day we will be old and grey, and I will still look at you like this.',
+ 'Thank you for saying yes to a life with me.'
 ];
-const row=$('lampRow'),msg=$('msg');
-row.innerHTML=lines.map((_,i)=>`<button class="lamp" data-i="${i}" aria-label="Light lantern ${i+1}"><div class="bulb"></div><span>${i+1}</span></button>`).join('');
-row.addEventListener('click',e=>{const b=e.target.closest('.lamp');if(!b)return;
- b.classList.add('on');
- msg.style.opacity=0;setTimeout(()=>{msg.textContent=lines[b.dataset.i];msg.style.opacity=1},250)});
+const jh=$('jhearts'),jar=$('jar'),note=$('note'),cnt=$('count2');
+const hc=['#e8304f','#ff6b81','#6fdca0','#3f8fe0','#ff8a9a','#a8f0c6'];
+let hs='';for(let i=0;i<34;i++){const x=45+Math.random()*110,y=105+Math.random()*125;hs+=`<text class="jh" x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${(14+Math.random()*12)|0}" fill="${hc[i%hc.length]}" transform-origin="${x} ${y}">♥</text>`}
+jh.innerHTML=hs;
+let k=0,jarDone=false;
+const nd=$('ndots');nd.innerHTML=lines.map(()=>'<i></i>').join('');
+const paint=i=>[...nd.children].forEach((d,j)=>{d.classList.toggle('on',j<=i);d.classList.toggle('now',j===i)});
+const left=()=>{cnt.textContent=k<lines.length?`${lines.length-k} notes left in the jar`:'You read them all. Tap again to read them once more ♥'};left();
+jar.addEventListener('click',()=>{
+ jar.classList.remove('shake');void jar.offsetWidth;jar.classList.add('shake');
+ const f=document.createElement('span');f.className='fly';f.textContent='♥';jar.appendChild(f);setTimeout(()=>f.remove(),900);
+ const all=jh.querySelectorAll('.jh:not(.gone)');for(let i=0;i<Math.min(6,all.length-4);i++)all[all.length-1-i].classList.add('gone');
+ if(k>=lines.length){k=0;jh.querySelectorAll('.gone').forEach(e=>e.classList.remove('gone'))}
+ const i=k++;
+ setTimeout(()=>{note.classList.remove('open');void note.offsetWidth;note.style.setProperty('--rot',(i%2?1.8:-1.8)+'deg');$('nmsg').textContent=lines[i];paint(i);note.classList.add('open');left()},350);
+ if(i===lines.length-1&&!jarDone){jarDone=true;setTimeout(()=>cnt.textContent='That was the last note… there is more ♥',400);setTimeout(()=>$('reasons').scrollIntoView({behavior:'smooth'}),2000)}
+});
 
 const reasons=[
  ['Your laugh','It is my favourite sound in the whole world.'],
@@ -191,25 +288,39 @@ const reasons=[
  ['Your faith','You remind me what really matters.'],
  ['Just you','Everything about you feels like it was made for me.']
 ];
+const icons=[
+ '<path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01"/>',
+ '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M9 11h6M12 8v6"/>',
+ '<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M14 6l1-2 1 2"/>',
+ '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+ '<path d="M12 3v18M7 8h10"/>',
+ '<path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/><path d="M19 3v3M17.5 4.5h3M4 4v2M3 5h2"/>'
+];
 const grid=$('grid');
-const face=(i,f)=>f?`<span>${reasons[i][1]}</span>`:`<span><b>${i+1}</b>${reasons[i][0]}</span>`;
-grid.innerHTML=reasons.map((r,i)=>`<button class="card" data-i="${i}">${face(i,false)}</button>`).join('');
-grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;c.classList.toggle('flip');c.innerHTML=face(+c.dataset.i,c.classList.contains('flip'))});
+grid.innerHTML=reasons.map((r,i)=>`<button class="card" aria-label="${r[0]}"><div class="in"><div class="fr"><span class="num">${i+1}</span><span class="ic"><svg viewBox="0 0 24 24">${icons[i]}</svg></span><span class="t">${r[0]}</span><span class="tap">tap to open ♥</span></div><div class="bk"><p>${r[1]}</p><small>— Jestin</small></div></div></button>`).join('');
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('flip')});
 
-const day=new Date(2027,0,3,10,0,0);
-const clock=$('clock');
-const tick=()=>{let d=Math.max(0,day-new Date());
- clock.innerHTML=[['Days',864e5],['Hours',36e5],['Minutes',6e4],['Seconds',1e3]].map(([n,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return `<div><b>${v}</b><span>${n}</span></div>`}).join('')};
+const day=new Date(Date.UTC(2027,0,4,4,30,0)); // 4 Jan 2027, 10:00 India time
+$('cstars').innerHTML=Array.from({length:40},()=>`<i class="cstar" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s;opacity:${.3+Math.random()*.6}"></i>`).join('');
+const R=44,C=2*Math.PI*R,units=[['Hours',36e5,24],['Minutes',6e4,60],['Seconds',1e3,60]];
+$('rings').innerHTML=units.map(([n])=>`<div class="ring"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="${R}"/><circle class="pr" cx="50" cy="50" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="v"><b>0</b><span>${n}</span></div></div>`).join('');
+const rs=[...document.querySelectorAll('.ring')],cd=$('cd');
+const tick=()=>{let d=Math.max(0,day-new Date());const dd=Math.floor(d/864e5);d-=dd*864e5;
+ if(cd.textContent!=dd)cd.textContent=dd;
+ units.forEach(([n,ms,max],i)=>{const v=Math.floor(d/ms);d-=v*ms;const b=rs[i].querySelector('b');
+  if(b.textContent!=v){b.textContent=v;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  rs[i].querySelector('.pr').style.strokeDashoffset=C*(1-v/max)})};
 tick();setInterval(tick,1000);
 
 const no=$('no'),yes=$('yes'),ask=$('ask');
 let scale=1;
 const words=['No','Are you sure?','Try again','Not allowed','Just press Yes'];
-const dodge=()=>{no.style.transform=`translate(${(Math.random()*200-100)|0}px,${(Math.random()*120-60)|0}px)`;scale+=.15;yes.style.transform=`scale(${Math.min(scale,1.8)})`;no.textContent=words[Math.floor(Math.random()*words.length)]};
-no.addEventListener('mouseenter',dodge);no.addEventListener('click',dodge);
+const dodge=e=>{if(e&&e.type==='click')e.preventDefault();const w=Math.min(innerWidth/4,110);no.style.transform=`translate(${(Math.random()*2*w-w)|0}px,${(Math.random()*100-50)|0}px)`;scale+=.12;yes.style.transform=`scale(${Math.min(scale,innerWidth<480?1.4:1.8)})`;no.textContent=words[Math.floor(Math.random()*words.length)]};
+no.addEventListener('mouseenter',dodge);no.addEventListener('touchstart',e=>{e.preventDefault();dodge()},{passive:false});no.addEventListener('click',dodge);
 yes.addEventListener('click',()=>{$('letter').classList.add('show');no.style.display='none';yes.textContent='I knew it ♥';yes.style.transform='';
- const cols=['#6fdca0','#3f8fe0','#a8f0c6','#ffffff','#1d5aa8'];
- for(let i=0;i<45;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.color=cols[i%cols.length];h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*32)+'px';h.style.animationDelay=Math.random()*1.2+'s';ask.appendChild(h);setTimeout(()=>h.remove(),4800)}});
+ const cols=['#e8304f','#ff6b81','#e8304f','#6fdca0','#3f8fe0','#ffffff'];
+ $('letter').scrollIntoView({behavior:'smooth',block:'center'});
+ let n=0;const burst=setInterval(()=>{for(let i=0;i<10;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.color=cols[(n+i)%cols.length];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*36)+'px';h.style.setProperty('--t',(3+Math.random()*2.5)+'s');h.style.setProperty('--dx',(Math.random()*120-60)+'px');h.style.setProperty('--r',(Math.random()*60-30)+'deg');h.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500)}if(++n>=8)clearInterval(burst)},450)});
 }
 </script>
 </body>
